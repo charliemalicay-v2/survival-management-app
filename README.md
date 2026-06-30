@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Survival Management App
+
+A Next.js application for tracking survivors, managing resources, and monitoring infection status in a post-apocalyptic scenario.
+
+Built with **Next.js 16**, **Tailwind v4**, **MUI v9**, **ShadCN UI**, and **Redux Toolkit**.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Description |
+|---|---|
+| `/` | Dashboard — stat cards, resource tracking, charts |
+| `/survivor-list` | Survivor list with table, filters, pagination, and add modal |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 (app directory, Turbopack) |
+| UI | Tailwind v4 + MUI v9 + ShadCN (Radix primitives) |
+| State | Redux Toolkit |
+| Charts | Recharts v3 |
+| Map | Leaflet / react-leaflet |
+| Icons | Lucide React, Iconify |
+| Tables | MUI X DataGrid v9 → custom Tailwind table |
+| Forms | MUI → ShadCN Input / Select / Switch |
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/                     # Next.js app directory
+├── dashboardSlice.ts    # Dashboard Redux slice
+├── survivor-list/       # Survivor list route + slice
+components/
+├── ui/                  # ShadCN primitives (card, chart, dialog, input, etc.)
+├── charts/              # Recharts chart components
+├── FormAddSurvivor/     # Add survivor form
+├── Map/                 # Leaflet map with draggable marker
+├── DashboardPanel.tsx   # Dashboard page
+└── ListPanel.tsx        # Survivor list page
+redux/
+├── store.ts             # Redux store config
+└── storeProvider.tsx    # Provider wrapper
+styles/
+├── globals.css          # Tailwind v4 + ShadCN CSS variables
+└── custom.css           # Additional styles
+```
